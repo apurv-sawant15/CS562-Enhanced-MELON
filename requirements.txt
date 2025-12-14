@@ -1,0 +1,10 @@
+# AgentDojo dependencies
+openai
+numpy
+
+# InjecAgent dependencies
+anthropic
+transformers
+torch
+nltk
+

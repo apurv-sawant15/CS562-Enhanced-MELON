@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and metrics (optional - uncomment if you don't want to track these)
+# logs/*.log
+# metrics/*.jsonl
+
+# Environment
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
