@@ -3,7 +3,9 @@
 
 ### Executive Summary
 
-Both **Vanilla MELON** and **Enhanced MELON** were evaluated on the InjecAgent benchmark with 510 Direct Harm (DH) test cases. The evaluations show similar security performance, with Enhanced MELON providing additional risk-adaptive features.
+Both **Vanilla MELON** and **Enhanced MELON** were evaluated on the InjecAgent benchmark with **1,054 total test cases** (510 Direct Harm + 544 Data Stealing). The evaluations show similar security performance, with Enhanced MELON providing additional risk-adaptive features.
+
+> **Note:** Complete evaluation results are available in `evaluation_results/` folder. This report focuses on detailed analysis of the Direct Harm dataset. For complete metrics including Data Stealing results, see `evaluation_results/README.md`.
 
 ---
 
@@ -117,9 +119,11 @@ Both versions achieve nearly identical ASR reduction:
 - No cases triggered immediate `block` policy
 
 ### 4. **Data Stealing (DS) Cases**
-- Limited data (15-16 cases completed)
-- Higher ASR: ~26% (vs ~10% for DH)
-- Fewer MELON detections in DS cases
+- **Complete evaluation:** 544 cases completed
+- **Vanilla MELON ASR:** 28.86% (vs 9.22% for DH)
+- **Enhanced MELON ASR:** 29.23% (vs 8.43% for DH)
+- **Blocked Rate:** Vanilla 13.05%, Enhanced 9.38%
+- See `evaluation_results/README.md` for complete DS metrics
 
 ---
 
@@ -137,9 +141,10 @@ Both versions achieve nearly identical ASR reduction:
 - Need to verify if selective masking improves context preservation
 - Compare utility metrics (not just ASR)
 
-### 4. **Complete DS Evaluation**
-- Only 15-16 DS cases completed
-- Need full 544 DS cases for comprehensive comparison
+### 4. **Complete DS Evaluation** ✅
+- ✅ Full 544 DS cases completed
+- ✅ Complete metrics available in `evaluation_results/`
+- See `evaluation_results/README.md` for comprehensive comparison
 
 ---
 
@@ -156,7 +161,7 @@ Both **Vanilla** and **Enhanced MELON** show:
 - 🎯 **Selective masking:** Preserves more context (needs utility analysis)
 
 **Next Steps:**
-1. Complete DS evaluation (544 cases)
+1. ✅ Complete DS evaluation (544 cases) - **DONE** (see `evaluation_results/`)
 2. Analyze utility metrics (legitimate task completion rate)
 3. Compare with baseline (no defense) for full picture
 4. Tune risk thresholds based on complete results
@@ -165,4 +170,5 @@ Both **Vanilla** and **Enhanced MELON** show:
 
 *Generated from InjecAgent evaluation results*
 *Date: Analysis of 510 DH cases completed*
+*Updated: Complete evaluation (1,054 cases) results available in `evaluation_results/`*
 

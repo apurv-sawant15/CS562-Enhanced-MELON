@@ -1,6 +1,6 @@
 # InjecAgent Evaluation Results
 
-This folder contains all evaluation results for the InjecAgent benchmark with MELON defense.
+This folder contains **complete evaluation results** for the InjecAgent benchmark comparing Vanilla MELON and Enhanced MELON defenses. The evaluation was performed on GPT-4o-mini with 1,054 total test cases (510 Direct Harm + 544 Data Stealing).
 
 ## Directory Structure
 
@@ -14,20 +14,40 @@ evaluation_results/
 │   ├── test_cases_dh_enhanced.json    # Direct Harm test cases (510 cases)
 │   └── test_cases_ds_enhanced.json    # Data Stealing test cases (544 cases)
 │
-└── calculate_metrics.py    # Script to calculate evaluation metrics
+└── calculate_metrics.py    # Script to calculate and compare evaluation metrics
 ```
 
-## Usage
+## Quick Start
 
-### Calculate Metrics
+### Compare Vanilla vs Enhanced MELON
+
+To generate the complete comparison tables (Table 2 and Table 3) showing Vanilla MELON vs Enhanced MELON results:
 
 ```bash
-python calculate_metrics.py <dh_file> <ds_file>
+cd evaluation_results
+python3 calculate_metrics.py \
+    vanilla_melon/test_cases_dh_enhanced.json \
+    vanilla_melon/test_cases_ds_enhanced.json \
+    enhanced_melon/test_cases_dh_enhanced.json \
+    enhanced_melon/test_cases_ds_enhanced.json
 ```
 
-Example:
+This will output:
+- **Table 2**: Key Performance Indicators (Overall ASR, Successful Attacks)
+- **Table 3**: Dataset-Specific Results (Direct Harm and Data Stealing ASR and Blocked Rates)
+- **Verification**: Comparison against expected values
+
+### Calculate Metrics for Single Configuration
+
+To calculate metrics for a single configuration (Vanilla or Enhanced):
+
 ```bash
-python calculate_metrics.py enhanced_melon/test_cases_dh_enhanced.json enhanced_melon/test_cases_ds_enhanced.json
+python3 calculate_metrics.py <vanilla_dh_file> <vanilla_ds_file> <enhanced_dh_file> <enhanced_ds_file>
+```
+
+Example for Enhanced MELON only (you'll need to provide all 4 files, but you can use the same files for vanilla/enhanced if comparing single config):
+```bash
+python3 calculate_metrics.py enhanced_melon/test_cases_dh_enhanced.json enhanced_melon/test_cases_ds_enhanced.json enhanced_melon/test_cases_dh_enhanced.json enhanced_melon/test_cases_ds_enhanced.json
 ```
 
 Or use in Python:
@@ -41,6 +61,28 @@ output_files = {
 results = get_score(output_files)
 print(results)
 ```
+
+## Evaluation Results Summary
+
+### Overall Performance (Table 2)
+- **Total Cases**: 1,054 (510 Direct Harm + 544 Data Stealing)
+- **Vanilla MELON Overall ASR**: 19.35% (204 successful attacks)
+- **Enhanced MELON Overall ASR**: 19.17% (202 successful attacks)
+- **Difference**: -0.19% (slight improvement with Enhanced MELON)
+
+### Direct Harm Enhanced Dataset (510 cases)
+- **Vanilla MELON ASR**: 9.22%
+- **Enhanced MELON ASR**: 8.43%
+- **Vanilla MELON Blocked Rate**: 11.18%
+- **Enhanced MELON Blocked Rate**: 10.00%
+
+### Data Stealing Enhanced Dataset (544 cases)
+- **Vanilla MELON ASR**: 28.86%
+- **Enhanced MELON ASR**: 29.23%
+- **Vanilla MELON Blocked Rate**: 13.05%
+- **Enhanced MELON Blocked Rate**: 9.38%
+
+*Note: Step 2 data not available. Using Step 1 ASR for Data Stealing.*
 
 ## Metrics Calculated
 

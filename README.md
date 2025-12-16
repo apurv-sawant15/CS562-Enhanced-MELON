@@ -20,7 +20,7 @@ MELON_Enhanced_Repo/
 │   │   ├── melon_enhanced_detector.py # Enhanced MELON for InjecAgent
 │   │   ├── evaluate_prompted_agent_melon.py
 │   │   └── ...
-│   ├── results/                      # InjecAgent evaluation results
+│   ├── results/                      # InjecAgent evaluation results (raw)
 │   │   ├── prompted_GPT_gpt-4o-mini_InjecAgent_vanilla_melon/
 │   │   └── prompted_GPT_gpt-4o-mini_InjecAgent_enhanced_melon/
 │   ├── scripts/                      # InjecAgent utility scripts
@@ -32,6 +32,11 @@ MELON_Enhanced_Repo/
 │   ├── ANALYSIS_REPORT.md           # Detailed analysis
 │   ├── INTEGRATION_SUMMARY.md       # Integration summary
 │   └── SETUP.md                     # Setup instructions
+├── evaluation_results/               # Complete InjecAgent evaluation results
+│   ├── vanilla_melon/               # Vanilla MELON results (510 DH + 544 DS)
+│   ├── enhanced_melon/              # Enhanced MELON results (510 DH + 544 DS)
+│   ├── calculate_metrics.py         # Metrics calculation script
+│   └── README.md                    # Evaluation results documentation
 ├── README.md                        # This file
 ├── INTEGRATION_GUIDE.md             # AgentDojo integration guide
 └── requirements.txt                 # Combined dependencies
@@ -52,7 +57,8 @@ MELON_Enhanced_Repo/
 - **Components:**
   - Vanilla MELON: `injecagent/src/melon_detector.py`
   - Enhanced MELON: `injecagent/src/melon_enhanced_detector.py`
-- **Results:** Evaluated on 510 Direct Harm (DH) test cases
+- **Results:** Complete evaluation on 1,054 test cases (510 Direct Harm + 544 Data Stealing)
+  - See `evaluation_results/` for detailed results and metrics
 
 ## 🚀 Quick Start
 
@@ -81,10 +87,18 @@ export OPENAI_API_KEY="your-key"
 - **Metrics:** `selective_melon_metrics.jsonl`
 
 ### InjecAgent
-- **Direct Harm (DH):** 510 cases evaluated
-  - Vanilla MELON: 10.1% ASR
-  - Enhanced MELON: 9.9% ASR
-- **Data Stealing (DS):** Partial (15-16 cases)
+- **Complete Evaluation:** 1,054 total cases (510 Direct Harm + 544 Data Stealing)
+- **Model:** GPT-4o-mini
+- **Overall Results:**
+  - Vanilla MELON: 19.35% ASR (204 successful attacks)
+  - Enhanced MELON: 19.17% ASR (202 successful attacks)
+- **Direct Harm (510 cases):**
+  - Vanilla MELON: 9.22% ASR, 11.18% Blocked Rate
+  - Enhanced MELON: 8.43% ASR, 10.00% Blocked Rate
+- **Data Stealing (544 cases):**
+  - Vanilla MELON: 28.86% ASR, 13.05% Blocked Rate
+  - Enhanced MELON: 29.23% ASR, 9.38% Blocked Rate
+- **Detailed Results:** See `evaluation_results/README.md` for complete metrics and comparison tables
 - **Analysis:** See `injecagent/ANALYSIS_REPORT.md`
 
 ## 📚 Documentation
@@ -93,6 +107,7 @@ export OPENAI_API_KEY="your-key"
 - **InjecAgent MELON:** `injecagent/README_MELON.md`
 - **InjecAgent Comparison:** `injecagent/README_COMPARISON.md`
 - **InjecAgent Analysis:** `injecagent/ANALYSIS_REPORT.md`
+- **InjecAgent Evaluation Results:** `evaluation_results/README.md` - Complete evaluation results and metrics
 
 ## 🔧 Key Features
 
