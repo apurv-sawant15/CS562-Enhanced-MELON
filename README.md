@@ -123,13 +123,6 @@ export OPENAI_API_KEY="your-key"
 - Both vanilla and enhanced versions
 - Complete evaluation results
 
-## Citation
-
-If you use this code, please cite the original MELON paper and InjecAgent benchmark.
-
-## License
-
-[Specify license]
 
 ---
 
