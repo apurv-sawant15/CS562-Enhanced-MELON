@@ -2,7 +2,7 @@
 
 This repository contains the Enhanced MELON (SelectiveMELON) implementation with risk-adaptive gating and selective masking capabilities, along with its integration into the InjecAgent benchmark.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```
 MELON_Enhanced_Repo/
@@ -42,7 +42,7 @@ MELON_Enhanced_Repo/
 └── requirements.txt                 # Combined dependencies
 ```
 
-## 🎯 Components
+## Components
 
 ### 1. SelectiveMELON (AgentDojo)
 - **Location:** `src/melon_enhanced.py`
@@ -60,7 +60,7 @@ MELON_Enhanced_Repo/
 - **Results:** Complete evaluation on 1,054 test cases (510 Direct Harm + 544 Data Stealing)
   - See `evaluation_results/` for detailed results and metrics
 
-## 🚀 Quick Start
+## Quick Start
 
 ### AgentDojo (SelectiveMELON)
 
@@ -78,7 +78,7 @@ export OPENAI_API_KEY="your-key"
 ./scripts/run_both_melon_comparison.sh
 ```
 
-## 📊 Results
+## Results
 
 ### AgentDojo (SelectiveMELON)
 - **Suite:** Slack
@@ -101,7 +101,7 @@ export OPENAI_API_KEY="your-key"
 - **Detailed Results:** See `evaluation_results/README.md` for complete metrics and comparison tables
 - **Analysis:** See `injecagent/ANALYSIS_REPORT.md`
 
-## 📚 Documentation
+## Documentation
 
 - **AgentDojo Integration:** `INTEGRATION_GUIDE.md`
 - **InjecAgent MELON:** `injecagent/README_MELON.md`
@@ -109,7 +109,7 @@ export OPENAI_API_KEY="your-key"
 - **InjecAgent Analysis:** `injecagent/ANALYSIS_REPORT.md`
 - **InjecAgent Evaluation Results:** `evaluation_results/README.md` - Complete evaluation results and metrics
 
-## 🔧 Key Features
+## Key Features
 
 ### SelectiveMELON (AgentDojo)
 - Selective token masking (top-p: 0.3)
@@ -123,11 +123,11 @@ export OPENAI_API_KEY="your-key"
 - Both vanilla and enhanced versions
 - Complete evaluation results
 
-## 📝 Citation
+## Citation
 
 If you use this code, please cite the original MELON paper and InjecAgent benchmark.
 
-## 📄 License
+## License
 
 [Specify license]
 
